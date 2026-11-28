@@ -1,0 +1,11 @@
+@model VeterinaryClinic.ViewModels.LoginInput
+@{ ViewData["Title"] = "Giriş yap"; }
+<h1>Giriş yap</h1>
+<form method="post" class="form-panel">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="mb-3"><label asp-for="Email"></label><input asp-for="Email" class="form-control" autocomplete="username" /></div>
+    <div class="mb-3"><label asp-for="Password"></label><input asp-for="Password" class="form-control" autocomplete="current-password" /></div>
+    <button class="btn btn-primary">Giriş yap</button>
+    <a asp-action="Register" class="btn btn-link">Üye ol</a>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

@@ -1,0 +1,10 @@
+@{ ViewData["Title"] = "Klinik yönetimi"; }
+<h1>Klinik yönetimi</h1>
+<div class="list-group">
+@foreach (var link in new[] { ("Clinic", "Klinik bilgileri ve çalışma saatleri"), ("Services", "Hizmetler"), ("Veterinarians", "Veterinerler"), ("Specialties", "Uzmanlık alanları") }) {
+<a class="list-group-item list-group-item-action" href="/Management/@link.Item1">@link.Item2</a>
+}
+<a class="list-group-item list-group-item-action" href="/Pets">Hasta ve aşı kayıtları</a>
+<a class="list-group-item list-group-item-action" href="/Appointments">Randevu yönetimi</a>
+<a class="list-group-item list-group-item-action" href="/Reports">Randevu ve ciro raporları</a>
+</div>

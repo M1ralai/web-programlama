@@ -1,0 +1,8 @@
+@{ ViewData["Title"] = "Hesabım"; }
+<h1>Hesabım</h1>
+<p>@User.Identity?.Name</p>
+<div class="list-group">
+@if (User.IsInRole("Admin")) { <a class="list-group-item list-group-item-action" href="/Management">Klinik yönetimi</a> }
+@if (!User.IsInRole("Veterinarian")) { <a class="list-group-item list-group-item-action" href="/Pets">Hayvanlarım ve aşı takibi</a> }
+<a class="list-group-item list-group-item-action" href="/Appointments">@(User.IsInRole("Veterinarian") ? "Veteriner paneli ve randevularım" : "Randevularım")</a>
+</div>
