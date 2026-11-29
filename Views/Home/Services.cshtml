@@ -1,0 +1,7 @@
+@model List<Service>
+@{ ViewData["Title"]="Hizmetler"; }
+<h1>Hizmetler</h1>
+@if(Model.Count==0) { <p>Henüz hizmet eklenmedi.</p> }
+<div class="table-responsive"><table class="table"><thead><tr><th>Hizmet</th><th>Açıklama</th><th>Süre</th><th>Ücret</th></tr></thead><tbody>
+@foreach(var item in Model) { <tr><td>@item.Name</td><td>@item.Description</td><td>@item.DurationMinutes dk</td><td>@item.Price.ToString("N2") TL</td></tr> }
+</tbody></table></div>

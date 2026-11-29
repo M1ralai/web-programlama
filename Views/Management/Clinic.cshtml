@@ -1,0 +1,24 @@
+@model VeterinaryClinic.ViewModels.ClinicInput
+@{ ViewData["Title"]="Klinik bilgileri"; }
+<h1>Klinik bilgileri</h1>
+<form method="post" class="form-panel">
+<div asp-validation-summary="All" class="text-danger"></div>
+<div class="mb-3"><label asp-for="Name"></label><input asp-for="Name" class="form-control" /></div>
+<div class="mb-3"><label asp-for="Address"></label><textarea asp-for="Address" class="form-control"></textarea></div>
+<div class="mb-3"><label asp-for="Phone"></label><input asp-for="Phone" class="form-control" /></div>
+<button class="btn btn-primary">Kaydet</button>
+</form>
+<h2>Haftalık çalışma saatleri</h2>
+<table class="table"><thead><tr><th>Gün</th><th>Açılış</th><th>Kapanış</th></tr></thead><tbody>
+@foreach (ClinicWorkingHour hour in ViewBag.Hours) { <tr><td>@System.Globalization.CultureInfo.GetCultureInfo("tr-TR").DateTimeFormat.GetDayName(hour.DayOfWeek)</td><td>@hour.StartTime</td><td>@hour.EndTime</td></tr> }
+</tbody></table>
+<form asp-action="Hours" method="post" class="form-panel">
+<label for="DayOfWeek">Gün</label><select name="DayOfWeek" id="DayOfWeek" class="form-select mb-3">
+@foreach(DayOfWeek day in Enum.GetValues<DayOfWeek>()) { <option value="@((int)day)">@System.Globalization.CultureInfo.GetCultureInfo("tr-TR").DateTimeFormat.GetDayName(day)</option> }
+</select>
+<label for="StartTime">Başlangıç</label><input type="time" id="StartTime" name="StartTime" value="09:00" required class="form-control mb-3" />
+<label for="EndTime">Bitiş</label><input type="time" id="EndTime" name="EndTime" value="18:00" required class="form-control mb-3" />
+<label class="mb-3"><input type="checkbox" name="Closed" value="true" /> Bu gün kapalı</label><br />
+<button class="btn btn-primary">Saatleri kaydet</button>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

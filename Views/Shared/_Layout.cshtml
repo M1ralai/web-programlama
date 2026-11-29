@@ -24,6 +24,7 @@
 </div></div></nav></header>
 <main class="container pb-5">
 @if (TempData["Success"] is string success) { <div class="alert alert-success" role="status">@success</div> }
+@if (TempData["Error"] is string error) { <div class="alert alert-danger" role="alert">@error</div> }
 @RenderBody()
 </main>
 <footer class="container border-top py-3 text-muted">Veteriner Kliniği · Türkiye saati (UTC+3)</footer>

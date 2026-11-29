@@ -1,8 +1,11 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
-}
-
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+@model Clinic
+@{ ViewData["Title"]=Model.Name; }
+<h1>@Model.Name</h1>
+<div class="row g-4"><div class="col-md-7">
+<p>Evcil hayvanlarınızın randevularını ve aşı kayıtlarını hesabınızdan takip edebilirsiniz.</p>
+<a class="btn btn-primary" href="/Appointments/Create">Randevu al</a>
+<a class="btn btn-outline-secondary" href="/Home/Services">Hizmetleri incele</a>
+<h2>İletişim</h2><p>@(string.IsNullOrWhiteSpace(Model.Address)?"Adres bilgisi henüz eklenmedi.":Model.Address)</p><p>@Model.Phone</p>
+</div><div class="col-md-5"><h2 class="mt-0">Çalışma saatleri</h2>
+<table class="table"><tbody>@foreach(var hour in Model.WorkingHours.OrderBy(x=>x.DayOfWeek)) { <tr><td>@System.Globalization.CultureInfo.GetCultureInfo("tr-TR").DateTimeFormat.GetDayName(hour.DayOfWeek)</td><td>@hour.StartTime – @hour.EndTime</td></tr> }</tbody></table>
+</div></div>

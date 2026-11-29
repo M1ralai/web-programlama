@@ -1,24 +1,10 @@
-using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
-using VeterinaryClinic.Models;
-
+using VeterinaryClinic.Services;
 namespace VeterinaryClinic.Controllers;
 
-public class HomeController : Controller
+public class HomeController(ClinicService clinic) : Controller
 {
-    public IActionResult Index()
-    {
-        return View();
-    }
-
-    public IActionResult Privacy()
-    {
-        return View();
-    }
-
-    [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-    public IActionResult Error()
-    {
-        return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
-    }
+    public async Task<IActionResult> Index() => View(await clinic.Get());
+    public async Task<IActionResult> Services() => View(await clinic.Services());
+    public IActionResult Error() => Problem("İşlem tamamlanamadı. Lütfen tekrar deneyin.");
 }

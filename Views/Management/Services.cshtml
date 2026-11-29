@@ -1,0 +1,6 @@
+@model List<Service>
+@{ ViewData["Title"]="Hizmet yönetimi"; }
+<h1>Hizmet yönetimi</h1><a asp-action="Service" class="btn btn-primary mb-3">Hizmet ekle</a>
+<div class="table-responsive"><table class="table"><thead><tr><th>Hizmet</th><th>Süre</th><th>Ücret</th><th>Durum</th><th>İşlem</th></tr></thead><tbody>
+@foreach(var item in Model) { <tr><td>@item.Name</td><td>@item.DurationMinutes dk</td><td>@item.Price.ToString("N2") TL</td><td>@(item.IsActive?"Aktif":"Pasif")</td><td><a asp-action="Service" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Düzenle</a> <form asp-action="DeleteService" method="post" class="d-inline"><input type="hidden" name="id" value="@item.Id" /><button class="btn btn-sm btn-outline-danger" data-confirm="Hizmet silinsin mi? Geçmiş kaydı varsa pasife alınır.">Sil</button></form></td></tr> }
+</tbody></table></div>
