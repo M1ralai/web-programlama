@@ -1,0 +1,5 @@
+@model List<Veterinarian>
+@{ ViewData["Title"]="Veterinerler"; }
+<h1>Veterinerler</h1>
+@if(Model.Count==0) { <p>Henüz veteriner eklenmedi.</p> }
+@foreach(var item in Model) { <article class="card mb-3"><div class="card-body"><h2 class="mt-0">@item.User.FullName</h2><p>@item.Description</p><p>Uzmanlık: @string.Join(", ",item.Specialties.Select(x=>x.Name))</p><p>Hizmetler: @string.Join(", ",item.Services.Where(x=>x.IsActive).Select(x=>x.Name))</p></div></article> }

@@ -31,6 +31,7 @@ builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<CurrentUser>();
 builder.Services.AddScoped<AccountService>();
 builder.Services.AddScoped<ClinicService>();
+builder.Services.AddScoped<StaffService>();
 builder.Services.AddSingleton<ClinicClock>();
 builder.Services.AddSingleton<WriteGate>();
 builder.Services.AddAntiforgery(o => o.HeaderName = "X-CSRF-TOKEN");

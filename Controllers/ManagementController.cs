@@ -5,7 +5,7 @@ using VeterinaryClinic.ViewModels;
 namespace VeterinaryClinic.Controllers;
 
 [Authorize(Roles = "Admin")]
-public partial class ManagementController(ClinicService clinic) : Controller
+public partial class ManagementController(ClinicService clinic, StaffService staff) : Controller
 {
     public IActionResult Index() => View();
     public async Task<IActionResult> Clinic()

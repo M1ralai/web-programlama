@@ -1,0 +1,29 @@
+@model VeterinaryClinic.ViewModels.VeterinarianInput
+@{ ViewData["Title"]="Veteriner kaydı"; }
+<h1>Veteriner kaydı</h1><form method="post" class="form-panel">
+<input asp-for="Id" type="hidden" /><div asp-validation-summary="All" class="text-danger"></div>
+<div class="mb-3"><label asp-for="FullName"></label><input asp-for="FullName" class="form-control" /></div>
+<div class="mb-3"><label asp-for="Email"></label><input asp-for="Email" class="form-control" /></div>
+<div class="mb-3"><label asp-for="Password"></label><input asp-for="Password" class="form-control" /></div>
+<div class="mb-3"><label asp-for="Description"></label><input asp-for="Description" class="form-control" /></div>
+<div class="form-check mb-3"><input asp-for="IsActive" class="form-check-input" /><label asp-for="IsActive"></label></div>
+<label asp-for="ServiceIds">Verdiği hizmetler</label><select asp-for="ServiceIds" multiple class="form-select mb-3" asp-items='@(new Microsoft.AspNetCore.Mvc.Rendering.MultiSelectList(ViewBag.Services,"Id","Name"))'></select>
+<label asp-for="SpecialtyIds">Uzmanlık alanları</label><select asp-for="SpecialtyIds" multiple class="form-select mb-3" asp-items='@(new Microsoft.AspNetCore.Mvc.Rendering.MultiSelectList(ViewBag.Specialties,"Id","Name"))'></select>
+<p class="text-muted">Birden fazla seçim için Command veya Ctrl tuşunu basılı tutun.</p>
+<button class="btn btn-primary">Kaydet</button> <a asp-action="Veterinarians" class="btn btn-secondary">Vazgeç</a></form>
+@if(Model.Id!=0) {
+<h2>Haftalık müsaitlik</h2>
+<table class="table"><thead><tr><th>Gün</th><th>Başlangıç</th><th>Bitiş</th></tr></thead><tbody>
+@if(ViewBag.Availabilities is IEnumerable<VeterinarianAvailability> hours) { foreach(var hour in hours) { <tr><td>@System.Globalization.CultureInfo.GetCultureInfo("tr-TR").DateTimeFormat.GetDayName(hour.DayOfWeek)</td><td>@hour.StartTime</td><td>@hour.EndTime</td></tr> } }
+</tbody></table>
+<form asp-action="Availability" method="post" class="form-panel">
+<input type="hidden" name="VeterinarianId" value="@Model.Id" />
+<label for="DayOfWeek">Gün</label><select id="DayOfWeek" name="DayOfWeek" class="form-select mb-3">
+@foreach(DayOfWeek day in Enum.GetValues<DayOfWeek>()) { <option value="@((int)day)">@System.Globalization.CultureInfo.GetCultureInfo("tr-TR").DateTimeFormat.GetDayName(day)</option> }
+</select>
+<label for="StartTime">Başlangıç</label><input id="StartTime" name="StartTime" type="time" value="09:00" required class="form-control mb-3" />
+<label for="EndTime">Bitiş</label><input id="EndTime" name="EndTime" type="time" value="18:00" required class="form-control mb-3" />
+<label class="mb-3"><input type="checkbox" name="Closed" value="true" /> Bu gün müsait değil</label><br />
+<button class="btn btn-primary">Müsaitliği kaydet</button></form>
+}
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

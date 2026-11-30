@@ -1,0 +1,8 @@
+@model List<Specialty>
+@{ ViewData["Title"]="Uzmanlık alanları"; }
+<h1>Uzmanlık alanları</h1>
+@foreach(var item in Model) {
+<div class="d-flex gap-2 mb-3"><form asp-action="Specialty" method="post" class="d-flex gap-2"><input type="hidden" name="Id" value="@item.Id" /><input name="Name" value="@item.Name" required maxlength="100" class="form-control" aria-label="Uzmanlık adı" /><button class="btn btn-outline-primary">Kaydet</button></form>
+<form asp-action="DeleteSpecialty" method="post"><input type="hidden" name="id" value="@item.Id" /><button class="btn btn-outline-danger" data-confirm="Uzmanlık silinsin mi?">Sil</button></form></div>
+}
+<h2>Uzmanlık ekle</h2><form asp-action="Specialty" method="post" class="form-panel"><label for="Name">Uzmanlık adı</label><input id="Name" name="Name" required maxlength="100" class="form-control mb-3" /><button class="btn btn-primary">Ekle</button></form>
