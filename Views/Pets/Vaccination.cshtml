@@ -1,0 +1,11 @@
+@model VeterinaryClinic.ViewModels.VaccinationInput
+@{ ViewData["Title"]="Aşı kaydı"; }
+<h1>Aşı kaydı</h1><form method="post" class="form-panel">
+<div asp-validation-summary="All" class="text-danger"></div>
+<input asp-for="Id" type="hidden" />
+<input asp-for="PetId" type="hidden" />
+<div class="mb-3"><label asp-for="VaccineName"></label><input asp-for="VaccineName" class="form-control" /></div>
+<div class="mb-3"><label asp-for="VaccinationDate"></label><input asp-for="VaccinationDate" class="form-control" /></div>
+<div class="mb-3"><label asp-for="NextDoseDate"></label><input asp-for="NextDoseDate" class="form-control" /></div>
+<button class="btn btn-primary">Kaydet</button> <a href="/Pets" class="btn btn-secondary">Vazgeç</a></form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

@@ -1,3 +1,4 @@
+using System.Globalization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -5,6 +6,8 @@ using VeterinaryClinic.Data;
 using VeterinaryClinic.Models;
 using VeterinaryClinic.Services;
 
+CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
+CultureInfo.DefaultThreadCurrentUICulture = CultureInfo.GetCultureInfo("tr-TR");
 var builder = WebApplication.CreateBuilder(args);
 builder.Configuration.AddJsonFile("appsettings.Local.json", optional: true).AddEnvironmentVariables();
 builder.Services.AddDbContext<ClinicDbContext>(o => o.UseSqlite(builder.Configuration.GetConnectionString("Clinic")));
@@ -32,6 +35,7 @@ builder.Services.AddScoped<CurrentUser>();
 builder.Services.AddScoped<AccountService>();
 builder.Services.AddScoped<ClinicService>();
 builder.Services.AddScoped<StaffService>();
+builder.Services.AddScoped<PetService>();
 builder.Services.AddSingleton<ClinicClock>();
 builder.Services.AddSingleton<WriteGate>();
 builder.Services.AddAntiforgery(o => o.HeaderName = "X-CSRF-TOKEN");

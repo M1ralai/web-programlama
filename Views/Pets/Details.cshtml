@@ -1,0 +1,15 @@
+@model Pet
+@{ ViewData["Title"]=Model.Name; DateOnly today=ViewBag.Today; }
+<h1>@Model.Name</h1>
+<dl class="row"><dt class="col-sm-3">Sahibi</dt><dd class="col-sm-9">@Model.Owner.FullName</dd><dt class="col-sm-3">Tür / cins</dt><dd class="col-sm-9">@Model.Species / @Model.Breed</dd><dt class="col-sm-3">Doğum tarihi</dt><dd class="col-sm-9">@Model.BirthDate.ToString("dd.MM.yyyy")</dd><dt class="col-sm-3">Kilo</dt><dd class="col-sm-9">@Model.Weight kg</dd></dl>
+@if(!User.IsInRole("Veterinarian")) { <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-primary">Düzenle</a> <form asp-action="Delete" method="post" class="d-inline"><input type="hidden" name="id" value="@Model.Id" /><button class="btn btn-outline-danger" data-confirm="Hasta kaydı silinsin mi?">Sil</button></form> }
+<h2>Yaklaşan ve geciken aşılar</h2>
+@foreach(var dose in Model.Vaccinations.Where(x=>x.NextDoseDate!=null).OrderBy(x=>x.NextDoseDate)) { <p>@dose.VaccineName — @dose.NextDoseDate?.ToString("dd.MM.yyyy") <span class="badge @(dose.NextDoseDate<today?"bg-danger":"bg-info text-dark")">@(dose.NextDoseDate<today?"Tarihi geçti":"Planlandı")</span></p> }
+<h2>Aşı geçmişi</h2>
+@if(User.IsInRole("Admin") || User.IsInRole("Veterinarian")) { <a asp-action="Vaccination" asp-route-petId="@Model.Id" class="btn btn-primary mb-3">Aşı kaydı ekle</a> }
+<div class="table-responsive"><table class="table"><thead><tr><th>Aşı</th><th>Uygulama</th><th>Sonraki doz</th><th>İşlem</th></tr></thead><tbody>
+@foreach(var record in Model.Vaccinations.OrderByDescending(x=>x.VaccinationDate)) {
+<tr><td>@record.VaccineName</td><td>@record.VaccinationDate.ToString("dd.MM.yyyy")</td><td>@record.NextDoseDate?.ToString("dd.MM.yyyy")</td><td>
+@if(User.IsInRole("Admin") || User.IsInRole("Veterinarian")) { <a asp-action="Vaccination" asp-route-petId="@Model.Id" asp-route-id="@record.Id" class="btn btn-sm btn-outline-primary">Düzenle</a><form asp-action="DeleteVaccination" method="post" class="d-inline"><input type="hidden" name="petId" value="@Model.Id" /><input type="hidden" name="id" value="@record.Id" /><button class="btn btn-sm btn-outline-danger" data-confirm="Aşı kaydı silinsin mi?">Sil</button></form> }
+</td></tr> }
+</tbody></table></div>

@@ -1,0 +1,13 @@
+@model VeterinaryClinic.ViewModels.PetInput
+@{ ViewData["Title"]="Hasta kaydı"; }
+<h1>Hasta kaydı</h1><form method="post" class="form-panel">
+<div asp-validation-summary="All" class="text-danger"></div>
+<input asp-for="Id" type="hidden" />
+@if(User.IsInRole("Admin") && Model.Id==0) { <label asp-for="OwnerId">Hasta sahibi</label><select asp-for="OwnerId" class="form-select mb-3" asp-items='@(new Microsoft.AspNetCore.Mvc.Rendering.SelectList(ViewBag.Owners,"Id","FullName"))'><option value="">Seçin</option></select> }
+<div class="mb-3"><label asp-for="Name"></label><input asp-for="Name" class="form-control" /></div>
+<div class="mb-3"><label asp-for="Species"></label><input asp-for="Species" class="form-control" /></div>
+<div class="mb-3"><label asp-for="Breed"></label><input asp-for="Breed" class="form-control" /></div>
+<div class="mb-3"><label asp-for="BirthDate"></label><input asp-for="BirthDate" class="form-control" /></div>
+<div class="mb-3"><label asp-for="Weight"></label><input asp-for="Weight" type="number" step="0.01" class="form-control" /></div>
+<button class="btn btn-primary">Kaydet</button> <a href="/Pets" class="btn btn-secondary">Vazgeç</a></form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }
