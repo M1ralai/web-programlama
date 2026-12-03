@@ -1,0 +1,15 @@
+@model VeterinaryClinic.ViewModels.AppointmentInput
+@{ ViewData["Title"]=Model.Id==0?"Randevu oluştur":"Randevuyu düzenle"; }
+<h1>@ViewData["Title"]</h1>
+<form method="post" class="form-panel" id="appointment-form">
+<input asp-for="Id" type="hidden" /><div asp-validation-summary="All" class="text-danger"></div>
+<label asp-for="PetId"></label><select asp-for="PetId" class="form-select mb-3" asp-items='@(new Microsoft.AspNetCore.Mvc.Rendering.SelectList(ViewBag.Pets,"Id","Name"))'><option value="">Seçin</option></select>
+<label asp-for="ServiceId"></label><select asp-for="ServiceId" class="form-select mb-3" asp-items='@(new Microsoft.AspNetCore.Mvc.Rendering.SelectList(ViewBag.Services,"Id","Name"))'><option value="">Seçin</option></select>
+<label asp-for="VeterinarianId"></label><select asp-for="VeterinarianId" class="form-select mb-3">
+<option value="">Seçin</option>@foreach(Veterinarian vet in ViewBag.Vets) { <option value="@vet.Id">@vet.User.FullName</option> }
+</select>
+<label asp-for="StartTime"></label><input asp-for="StartTime" type="datetime-local" step="900" class="form-control mb-3" />
+<p class="text-muted">Türkiye saatiyle, 15 dakikalık başlangıç aralıklarından birini seçin.</p>
+<button class="btn btn-primary">Kaydet</button> <a asp-action="Index" class="btn btn-secondary">Vazgeç</a>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

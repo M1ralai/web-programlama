@@ -1,0 +1,6 @@
+@model Appointment
+@{ ViewData["Title"]="Randevu detayı"; }
+<h1>Randevu #@Model.Id</h1><partial name="_Status" model="Model.Status" />
+<dl class="row mt-3"><dt class="col-sm-3">Hasta</dt><dd class="col-sm-9"><a href="/Pets/Details/@Model.PetId">@Model.Pet.Name</a></dd><dt class="col-sm-3">Veteriner</dt><dd class="col-sm-9">@Model.Veterinarian.User.FullName</dd><dt class="col-sm-3">Hizmet</dt><dd class="col-sm-9">@Model.Service.Name</dd><dt class="col-sm-3">Tarih</dt><dd class="col-sm-9">@Model.StartTime.ToString("dd.MM.yyyy HH:mm")</dd><dt class="col-sm-3">Süre / ücret</dt><dd class="col-sm-9">@Model.DurationMinutes dk / @Model.Price.ToString("N2") TL</dd></dl>
+@if(Model.Status==AppointmentStatus.Pending && !User.IsInRole("Veterinarian")) { <a asp-action="Create" asp-route-id="@Model.Id" class="btn btn-outline-primary">Düzenle</a> <form asp-action="Delete" method="post" class="d-inline"><input type="hidden" name="id" value="@Model.Id" /><button class="btn btn-outline-danger" data-confirm="Randevu silinsin mi?">Sil</button></form> }
+@if(!string.IsNullOrWhiteSpace(Model.ExaminationNote)) { <h2>Muayene notu</h2><p style="white-space:pre-wrap">@Model.ExaminationNote</p> }

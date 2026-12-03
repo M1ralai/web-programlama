@@ -1,0 +1,3 @@
+@model AppointmentStatus
+@{ var label=Model switch { AppointmentStatus.Pending=>"Bekliyor",AppointmentStatus.Approved=>"Onaylandı",AppointmentStatus.Rejected=>"Reddedildi",_=>"Tamamlandı" }; var color=Model switch { AppointmentStatus.Pending=>"warning text-dark",AppointmentStatus.Approved=>"primary",AppointmentStatus.Rejected=>"danger",_=>"success" }; }
+<span class="badge bg-@color">@label</span>

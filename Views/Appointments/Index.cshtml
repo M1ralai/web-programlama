@@ -1,0 +1,8 @@
+@model List<Appointment>
+@{ ViewData["Title"]="Randevular"; }
+<h1>Randevular</h1>
+@if(!User.IsInRole("Veterinarian")) { <a asp-action="Create" class="btn btn-primary mb-3">Randevu oluştur</a> } else { <a href="/Pets" class="btn btn-outline-primary mb-3">Hastalarım</a> }
+@if(Model.Count==0) { <p>Henüz randevu yok.</p> }
+<div class="table-responsive"><table class="table"><thead><tr><th>Tarih</th><th>Hasta</th><th>Veteriner</th><th>Hizmet</th><th>Durum</th><th></th></tr></thead><tbody>
+@foreach(var item in Model) { <tr><td>@item.StartTime.ToString("dd.MM.yyyy HH:mm")</td><td>@item.Pet.Name</td><td>@item.Veterinarian.User.FullName</td><td>@item.Service.Name</td><td><partial name="_Status" model="item.Status" /></td><td><a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Detay</a></td></tr> }
+</tbody></table></div>

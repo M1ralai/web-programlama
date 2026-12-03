@@ -36,6 +36,7 @@ builder.Services.AddScoped<AccountService>();
 builder.Services.AddScoped<ClinicService>();
 builder.Services.AddScoped<StaffService>();
 builder.Services.AddScoped<PetService>();
+builder.Services.AddScoped<AppointmentService>();
 builder.Services.AddSingleton<ClinicClock>();
 builder.Services.AddSingleton<WriteGate>();
 builder.Services.AddAntiforgery(o => o.HeaderName = "X-CSRF-TOKEN");
