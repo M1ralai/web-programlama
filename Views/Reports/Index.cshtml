@@ -1,0 +1,5 @@
+@{ ViewData["Title"]="Randevu ve ciro raporları"; }
+<h1>Randevu ve ciro raporları</h1><p>Ciro, tamamlanan randevuların kayıtlı ücretleri üzerinden hesaplanır.</p>
+<p id="report-status" role="status">Rapor yükleniyor…</p>
+<div class="table-responsive"><table class="table"><thead><tr><th>Hizmet</th><th>Toplam randevu</th><th>Tamamlanan</th><th>Ciro</th></tr></thead><tbody id="report-rows"></tbody></table></div>
+@section Scripts { <script src="~/js/reports.js" asp-append-version="true"></script> }

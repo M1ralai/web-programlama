@@ -37,6 +37,8 @@ builder.Services.AddScoped<ClinicService>();
 builder.Services.AddScoped<StaffService>();
 builder.Services.AddScoped<PetService>();
 builder.Services.AddScoped<AppointmentService>();
+builder.Services.AddScoped<ReportService>();
+builder.Services.AddScoped<PatientQueryService>();
 builder.Services.AddSingleton<ClinicClock>();
 builder.Services.AddSingleton<WriteGate>();
 builder.Services.AddAntiforgery(o => o.HeaderName = "X-CSRF-TOKEN");
@@ -56,6 +58,7 @@ app.Use(async (context, next) =>
         await context.Response.WriteAsJsonAsync(new { error = ex.Message });
     }
 });
+app.MapControllers();
 app.MapControllerRoute("default", "{controller=Home}/{action=Index}/{id?}");
 app.Run();
 public partial class Program { }
