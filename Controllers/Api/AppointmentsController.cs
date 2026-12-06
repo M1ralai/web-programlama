@@ -5,7 +5,7 @@ using VeterinaryClinic.Services;
 using VeterinaryClinic.ViewModels;
 namespace VeterinaryClinic.Controllers.Api;
 
-[ApiController, Route("api/appointments"), Authorize]
+[ApiController, Route("api/appointments"), Authorize, IgnoreAntiforgeryToken, ServiceFilter(typeof(VeterinaryClinic.Filters.ApiAntiforgeryFilter))]
 public class AppointmentsController(AppointmentService appointments) : ControllerBase
 {
     [HttpGet("available")] public async Task<ActionResult<List<AvailableSlot>>> Available(int serviceId,DateOnly date,int? appointmentId) => await appointments.Available(serviceId,date,appointmentId);
