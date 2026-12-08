@@ -20,7 +20,7 @@ public class AccountService(UserManager<ApplicationUser> users, SignInManager<Ap
     public async Task Login(LoginInput input)
     {
         InputValidation.Check(input);
-        if (await db.Veterinarians.AnyAsync(x=>x.User.Email==input.Email.Trim() && !x.IsActive)) throw new ClinicException("E-posta veya parola hatalı.");
+        if (await db.Veterinarians.AnyAsync(x => x.User.Email == input.Email.Trim() && !x.IsActive)) throw new ClinicException("E-posta veya parola hatalı.");
         var result = await signIn.PasswordSignInAsync(input.Email.Trim(), input.Password, false, lockoutOnFailure: true);
         if (!result.Succeeded) throw new ClinicException("E-posta veya parola hatalı. Çok sayıda denemeden sonra birkaç dakika bekleyin.");
     }

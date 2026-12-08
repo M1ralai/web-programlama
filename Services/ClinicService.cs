@@ -44,12 +44,12 @@ public class ClinicService(ClinicDbContext db, CurrentUser user, WriteGate gate)
     public async Task SaveService(ServiceInput input)
     {
         user.RequireAdmin(); InputValidation.Check(input);
-        if (decimal.Round(input.Price,2) != input.Price) throw new ClinicException("Ücret en fazla iki ondalık basamak içerebilir.");
+        if (decimal.Round(input.Price, 2) != input.Price) throw new ClinicException("Ücret en fazla iki ondalık basamak içerebilir.");
         await gate.Semaphore.WaitAsync();
         try
         {
-            var service = input.Id == 0 ? new Service() : await db.Services.FindAsync(input.Id) ?? throw new ClinicException("Hizmet bulunamadı.",404);
-            service.Name=input.Name.Trim(); service.Description=input.Description.Trim(); service.Price=input.Price; service.DurationMinutes=input.DurationMinutes; service.IsActive=input.IsActive;
+            var service = input.Id == 0 ? new Service() : await db.Services.FindAsync(input.Id) ?? throw new ClinicException("Hizmet bulunamadı.", 404);
+            service.Name = input.Name.Trim(); service.Description = input.Description?.Trim() ?? ""; service.Price = input.Price; service.DurationMinutes = input.DurationMinutes; service.IsActive = input.IsActive;
             if (service.Id == 0) db.Add(service);
             await db.SaveChangesAsync();
         }
@@ -60,8 +60,8 @@ public class ClinicService(ClinicDbContext db, CurrentUser user, WriteGate gate)
         user.RequireAdmin(); await gate.Semaphore.WaitAsync();
         try
         {
-            var item = await db.Services.Include(x=>x.Veterinarians).SingleOrDefaultAsync(x=>x.Id==id) ?? throw new ClinicException("Hizmet bulunamadı.",404);
-            if (await db.Appointments.AnyAsync(x=>x.ServiceId==id)) item.IsActive=false;
+            var item = await db.Services.Include(x => x.Veterinarians).SingleOrDefaultAsync(x => x.Id == id) ?? throw new ClinicException("Hizmet bulunamadı.", 404);
+            if (await db.Appointments.AnyAsync(x => x.ServiceId == id)) item.IsActive = false;
             else { item.Veterinarians.Clear(); db.Remove(item); }
             await db.SaveChangesAsync();
         }

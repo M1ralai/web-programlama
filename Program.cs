@@ -24,13 +24,13 @@ builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
 }).AddEntityFrameworkStores<ClinicDbContext>().AddDefaultTokenProviders();
 builder.Services.AddAuthentication(options =>
 {
-    options.DefaultAuthenticateScheme="CookieOrBearer";
-    options.DefaultChallengeScheme="CookieOrBearer";
-}).AddPolicyScheme("CookieOrBearer","Cookie or bearer",options =>
-    options.ForwardDefaultSelector=context => context.Request.Headers.Authorization.ToString().StartsWith("Bearer ",StringComparison.OrdinalIgnoreCase) ? IdentityConstants.BearerScheme : IdentityConstants.ApplicationScheme)
-  .AddBearerToken(IdentityConstants.BearerScheme,options => options.BearerTokenExpiration=TimeSpan.FromMinutes(30));
-builder.Services.AddAuthorization(options => options.AddPolicy("McpUser",policy => policy.AddAuthenticationSchemes(IdentityConstants.BearerScheme).RequireAuthenticatedUser()));
-builder.Services.AddMcpServer().WithHttpTransport(options => options.SessionMode=HttpServerSessionMode.Stateless).WithTools<ClinicTools>();
+    options.DefaultAuthenticateScheme = "CookieOrBearer";
+    options.DefaultChallengeScheme = "CookieOrBearer";
+}).AddPolicyScheme("CookieOrBearer", "Cookie or bearer", options =>
+    options.ForwardDefaultSelector = context => context.Request.Headers.Authorization.ToString().StartsWith("Bearer ", StringComparison.OrdinalIgnoreCase) ? IdentityConstants.BearerScheme : IdentityConstants.ApplicationScheme)
+  .AddBearerToken(IdentityConstants.BearerScheme, options => options.BearerTokenExpiration = TimeSpan.FromMinutes(30));
+builder.Services.AddAuthorization(options => options.AddPolicy("McpUser", policy => policy.AddAuthenticationSchemes(IdentityConstants.BearerScheme).RequireAuthenticatedUser()));
+builder.Services.AddMcpServer().WithHttpTransport(options => options.SessionMode = HttpServerSessionMode.Stateless).WithTools<ClinicTools>();
 builder.Services.AddScoped<ApiAntiforgeryFilter>();
 builder.Services.ConfigureApplicationCookie(options =>
 {
@@ -62,20 +62,20 @@ if (!app.Environment.IsDevelopment()) { app.UseExceptionHandler("/Home/Error"); 
 app.UseStaticFiles();
 app.UseRouting();
 app.UseAuthentication();
-app.Use(async (context,next) =>
+app.Use(async (context, next) =>
 {
-    if(context.User.Identity?.IsAuthenticated==true)
+    if (context.User.Identity?.IsAuthenticated == true)
     {
-        var users=context.RequestServices.GetRequiredService<UserManager<ApplicationUser>>();
-        var account=await users.GetUserAsync(context.User);
-        var identityOptions=context.RequestServices.GetRequiredService<Microsoft.Extensions.Options.IOptions<IdentityOptions>>().Value;
-        var stamp=context.User.FindFirst(identityOptions.ClaimsIdentity.SecurityStampClaimType)?.Value;
-        var db=context.RequestServices.GetRequiredService<ClinicDbContext>();
-        if(account is null || stamp!=await users.GetSecurityStampAsync(account) || await db.Veterinarians.AnyAsync(x=>x.UserId==account.Id && !x.IsActive))
+        var users = context.RequestServices.GetRequiredService<UserManager<ApplicationUser>>();
+        var account = await users.GetUserAsync(context.User);
+        var identityOptions = context.RequestServices.GetRequiredService<Microsoft.Extensions.Options.IOptions<IdentityOptions>>().Value;
+        var stamp = context.User.FindFirst(identityOptions.ClaimsIdentity.SecurityStampClaimType)?.Value;
+        var db = context.RequestServices.GetRequiredService<ClinicDbContext>();
+        if (account is null || stamp != await users.GetSecurityStampAsync(account) || await db.Veterinarians.AnyAsync(x => x.UserId == account.Id && !x.IsActive))
         {
-            context.Response.StatusCode=401;return;
+            context.Response.StatusCode = 401; return;
         }
-        context.User=await context.RequestServices.GetRequiredService<SignInManager<ApplicationUser>>().CreateUserPrincipalAsync(account);
+        context.User = await context.RequestServices.GetRequiredService<SignInManager<ApplicationUser>>().CreateUserPrincipalAsync(account);
     }
     await next();
 });

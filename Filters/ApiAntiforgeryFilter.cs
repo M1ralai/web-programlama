@@ -9,10 +9,10 @@ public class ApiAntiforgeryFilter(IAntiforgery antiforgery) : IAsyncAuthorizatio
 {
     public async Task OnAuthorizationAsync(AuthorizationFilterContext context)
     {
-        if(HttpMethods.IsGet(context.HttpContext.Request.Method) || HttpMethods.IsHead(context.HttpContext.Request.Method) || HttpMethods.IsOptions(context.HttpContext.Request.Method)) return;
-        var bearer=await context.HttpContext.AuthenticateAsync(IdentityConstants.BearerScheme);
-        if(bearer.Succeeded) return;
+        if (HttpMethods.IsGet(context.HttpContext.Request.Method) || HttpMethods.IsHead(context.HttpContext.Request.Method) || HttpMethods.IsOptions(context.HttpContext.Request.Method)) return;
+        var bearer = await context.HttpContext.AuthenticateAsync(IdentityConstants.BearerScheme);
+        if (bearer.Succeeded) return;
         try { await antiforgery.ValidateRequestAsync(context.HttpContext); }
-        catch(AntiforgeryValidationException) { context.Result=new BadRequestObjectResult(new { error="Form doğrulaması başarısız." }); }
+        catch (AntiforgeryValidationException) { context.Result = new BadRequestObjectResult(new { error = "Form doğrulaması başarısız." }); }
     }
 }
