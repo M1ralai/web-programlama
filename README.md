@@ -1,5 +1,11 @@
 # Veteriner Kliniği Randevu ve Hasta Takip Sistemi
 
+- Öğrenci numarası: **b241210046**
+- Ad soyad: **Atahan Demirer**
+- Ders: **Web Programlama**
+- Ders grubu: **1. Öğretim A**
+- GitHub: [M1ralai/web-programlama](https://github.com/M1ralai/web-programlama)
+
 Tek bir veteriner kliniğinin hasta kayıtlarını, aşı takvimini ve randevularını yönetmek için geliştirilmiştir. Hasta sahibi randevu alır; ilgili veteriner randevuyu onaylayıp muayene notuyla tamamlar. Yönetici klinik bilgilerini, personeli ve hizmetleri düzenler, gerçekleşen ciroyu rapordan izler.
 
 ## Teknolojiler ve yapı
@@ -208,7 +214,37 @@ Randevu formu uygun veterinerleri ve saatleri JavaScript ile API'den yükler. Ra
 
 MVC formlarında antiforgery zorunludur. Cookie ile API'ye yazarken `X-CSRF-TOKEN` başlığı gerekir. Bearer ile yapılan isteklerde token doğrulanır; cookie CSRF muafiyeti yalnızca geçerli bearer kimliği için uygulanır. Yeni kayıtların rolü sunucuda `Member` olarak belirlenir; formdan rol veya sahiplik yükseltilemez.
 
-Gerçek istek/yanıt örnekleri: [REST API örnekleri](docs/api-ornekleri.md).
+### Örnek istek ve yanıt
+
+Aşağıdaki randevu oluşturma isteği ve yanıtı 17 Aralık 2026 tarihindeki yerel çalıştırmadan alınmıştır. Yeni kurulumda kendi kayıt numaralarınızı, erişim token'ınızı ve gelecekteki bir tarihi kullanın.
+
+```http
+POST /api/appointments
+Authorization: Bearer <TOKEN>
+Content-Type: application/json
+
+{"petId":1,"serviceId":1,"veterinarianId":1,"startTime":"2026-12-18T10:00:00"}
+```
+
+Başarılı yanıt: `201 Created`.
+
+```json
+{
+  "id": 1,
+  "petId": 1,
+  "petName": "Pamuk",
+  "veterinarianId": 1,
+  "veterinarianName": "Deniz Yılmaz",
+  "serviceName": "Genel Muayene",
+  "startTime": "2026-12-18T10:00:00",
+  "durationMinutes": 30,
+  "price": 500,
+  "status": "Pending",
+  "examinationNote": ""
+}
+```
+
+Diğer istek/yanıt örnekleri: [REST API örnekleri](docs/api-ornekleri.md).
 
 ## MCP bağlantısı
 
